@@ -318,13 +318,13 @@ export default function Portfolio() {
 
       {/* NAVBAR */}
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, borderBottom: `1px solid ${COLORS.darkBorder}`, background: "rgba(10,10,10,0.92)", backdropFilter: "blur(20px)" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 16px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16, height: 64 }}>
           <div onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} style={{ cursor: "pointer", fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 20, letterSpacing: "-0.02em" }}>
             <span style={{ color: COLORS.accent }}>{"<"}</span>
             <span style={{ color: COLORS.text }}>Mowriya.dev</span>
             <span style={{ color: COLORS.accent }}>{"/>"}</span>
           </div>
-          <div style={{ display: "flex", gap: 28, alignItems: "center" }}>
+          <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
             {NAV_LINKS.map((link) => (
               <button key={link} onClick={() => scrollTo(link)} style={{ background: "none", border: "none", cursor: "pointer", color: activeSection === link.toLowerCase() ? COLORS.accent : COLORS.mutedLight, fontSize: 14, fontWeight: 500, transition: "color 0.2s", fontFamily: "inherit" }}>
                 {link}
@@ -338,7 +338,7 @@ export default function Portfolio() {
       </nav>
 
       {/* HERO */}
-      <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "0 24px", position: "relative", overflow: "hidden" }}>
+      <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "0 16px", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${COLORS.darkBorder} 1px, transparent 1px), linear-gradient(90deg, ${COLORS.darkBorder} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.4 }} />
         <div style={{ position: "absolute", top: "25%", left: "55%", width: 480, height: 480, background: `radial-gradient(circle, ${COLORS.accent}15 0%, transparent 70%)`, pointerEvents: "none" }} />
 
@@ -372,9 +372,9 @@ export default function Portfolio() {
             </button>
           </div>
 
-          <div style={{ display: "flex", gap: 24, marginTop: 64, paddingTop: 40, borderTop: `1px solid ${COLORS.darkBorder}` }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 64, paddingTop: 40, borderTop: `1px solid ${COLORS.darkBorder}`, justifyContent: "center" }}>
             {[["7+", "Projects Built"], ["4", "Internships"], ["8.9", "CGPA"], ["5", "Certifications"]].map(([n, l]) => (
-              <div key={n}>
+              <div key={n} style={{ minWidth: 160 }}>
                 <div style={{ fontSize: 28, fontWeight: 700, fontFamily: "'Syne', sans-serif", color: COLORS.accent }}>{n}</div>
                 <div style={{ fontSize: 13, color: COLORS.mutedLight, marginTop: 4 }}>{l}</div>
               </div>
@@ -383,12 +383,12 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <div style={{ padding: "0 24px" }}>
+      <div style={{ padding: "0 16px" }}>
 
         {/* ABOUT */}
         <Section id="about">
           <SectionLabel text="About Me" />
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 80, alignItems: "center" }}>
             <div>
               <SectionTitle>Building the web, one component at a time</SectionTitle>
               <p style={{ fontSize: 16, lineHeight: 1.85, color: COLORS.textSoft, marginBottom: 24 }}>
@@ -397,7 +397,7 @@ export default function Portfolio() {
               <p style={{ fontSize: 16, lineHeight: 1.85, color: COLORS.textSoft, marginBottom: 40 }}>
                 My interests include web development, software engineering, and emerging technologies that solve real-world problems. I am always eager to learn, take on new challenges, and grow as a developer while creating impactful digital solutions that make a difference.
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
                 {[["Location", "Tirupattur, Tamil Nadu"], ["Degree", "B.E — CSE (2027)"], ["Email", "mmowriya824@gmail.com"], ["Phone", "8072500236"]].map(([k, v]) => (
                   <div key={k} style={{ background: COLORS.darkCard, border: `1px solid ${COLORS.darkBorder}`, borderRadius: 8, padding: "12px 16px" }}>
                     <div style={{ fontSize: 11, color: COLORS.muted, fontFamily: "'IBM Plex Mono', monospace", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{k}</div>
